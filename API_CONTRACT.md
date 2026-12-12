@@ -132,11 +132,13 @@ Mengembalikan data pengguna yang sedang login beserta CSRF token aktif.
 * `jumlah_dibayar` wajib dan harus minimal sama dengan total tagihan; pembayaran
   kurang ditolak (HTTP 422), sehingga transaksi baru selalu lunas. Cash boleh
   lebih dan backend menghitung kembalian. QRIS harus sama persis dengan total.
-* Cuci, Kering, Cuci Kering, Extra Spin, Extra Dry, dan Cuci Kering Drop Off
-  dihitung per proses 7,5 kg dengan pembulatan ke atas. Drop Off tidak
-  menghasilkan koin mesin. Lipat memakai `berat` dan dihitung per kg; Sabun,
-  Softener, dan Kresek memakai `jumlah` pcs. Parfum gratis sudah termasuk dan
-  bukan item berbayar terpisah. Harga selalu diambil dari tabel `layanan`.
+* Cuci, Kering, Cuci Kering, dan Cuci Kering Drop Off dihitung per proses 7,5 kg
+  dengan pembulatan ke atas. Drop Off tidak menghasilkan koin mesin. Extra Spin
+  dan Extra Dry sebagai layanan tambahan opsional memakai `jumlah` tanpa `berat`;
+  harga dan koin mesinnya dihitung per tambahan dari konfigurasi tabel `layanan`.
+  Lipat memakai `berat` dan dihitung per kg; Sabun, Softener, dan Kresek memakai
+  `jumlah` pcs. Parfum gratis sudah termasuk dan bukan item berbayar terpisah.
+  Harga selalu diambil dari tabel `layanan`.
   Kolom jumlah detail tersedia setelah migration
   `database/05_jumlah_layanan_detail.sql` dijalankan.
 * `id_shift` pada request lama tidak lagi digunakan; transaksi mengikuti shift
